@@ -57,22 +57,11 @@ class ProductsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text(
-          "Меню напитков",
-          style: TextStyle(color: Colors.white),
-        ),
-        leading: const Icon(Icons.arrow_back, color: Colors.white),
-        backgroundColor: Color.fromARGB(255, 62, 39, 35),
-        actions: const [
-          Icon(Icons.search, color: Colors.white),
-          SizedBox(width: 16),
-          Icon(Icons.tune, color: Colors.white),
-          SizedBox(width: 16),
-        ],
-      ),
-      body: ListView.separated(
+    return Container(
+      color: const Color.fromARGB(255, 249, 246, 242),
+      child: Stack(
+        children: [
+    ListView.separated(
         padding: EdgeInsets.only(bottom: 80),
         itemBuilder: (context, index) {
           final item = products[index];
@@ -108,13 +97,19 @@ class ProductsPage extends StatelessWidget {
         },
         itemCount: products.length,
       ),
-      floatingActionButton: FloatingActionButton(
+      Positioned(
+        right: 16,
+        bottom: 16,
+        child: FloatingActionButton(
         onPressed: () {
           print("floating action button pressed");
         },
         child: const Icon(Icons.shopping_cart, color: Colors.white),
         backgroundColor: const Color.fromARGB(255, 47, 45, 44),
       ),
+      )
+        ],
+    ),
     );
   }
 }
