@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:homework_1/home_page.dart';
 import 'package:homework_1/products_page.dart';
 
 class MenuPage extends StatefulWidget {
@@ -12,7 +13,7 @@ class _MenuPageState extends State<MenuPage> {
   int _currentIndex = 0;
 
   final List<Widget> _pages = [
-    Center(child: Text("Главная", style: TextStyle(fontSize: 24))),
+    HomePage(),
     ProductsPage(),
     Center(child: Text("Профиль", style: TextStyle(fontSize: 24))),
   ];
@@ -23,9 +24,16 @@ class _MenuPageState extends State<MenuPage> {
       backgroundColor: const Color.fromARGB(255, 249, 246, 242),
       appBar: AppBar(
         backgroundColor: Color.fromARGB(255, 62, 39, 35),
-        actions: const [
-          Icon(Icons.notification_add, color: Colors.white),
-          SizedBox(width: 16),
+        actions: [
+          IconButton(
+            icon: Icon(Icons.notification_add_outlined, color: Colors.white),
+            onPressed: () {},
+          ),
+          const SizedBox(width: 16),
+          IconButton(
+            icon: Icon(Icons.shopping_cart_outlined, color: Colors.white),
+            onPressed: () {},
+          ),
         ],
         leading: Builder(
           builder: (context) {
@@ -70,6 +78,13 @@ class _MenuPageState extends State<MenuPage> {
                 });
               },
             ),
+            const Divider(
+              height: 10,
+              thickness: 1,
+              indent: 16,
+              endIndent: 16,
+              color: Color.fromARGB(255, 84, 81, 81),
+            ),
             ListTile(
               title: Text('Меню', style: TextStyle(fontSize: 18)),
               onTap: () {
@@ -79,17 +94,38 @@ class _MenuPageState extends State<MenuPage> {
                 });
               },
             ),
+            const Divider(
+              height: 10,
+              thickness: 1,
+              indent: 16,
+              endIndent: 16,
+              color: Color.fromARGB(255, 84, 81, 81),
+            ),
             ListTile(
               title: Text('Акции и бонусы', style: TextStyle(fontSize: 18)),
               onTap: () {
                 Navigator.pop(context);
               },
             ),
+            const Divider(
+              height: 10,
+              thickness: 1,
+              indent: 16,
+              endIndent: 16,
+              color: Color.fromARGB(255, 84, 81, 81),
+            ),
             ListTile(
               title: Text('Избранное', style: TextStyle(fontSize: 18)),
               onTap: () {
                 Navigator.pop(context);
               },
+            ),
+            const Divider(
+              height: 10,
+              thickness: 1,
+              indent: 16,
+              endIndent: 16,
+              color: Color.fromARGB(255, 84, 81, 81),
             ),
             ListTile(
               title: Text('Профиль', style: TextStyle(fontSize: 18)),
