@@ -24,12 +24,21 @@ class _MenuPageState extends State<MenuPage> {
       backgroundColor: const Color.fromARGB(255, 249, 246, 242),
       appBar: AppBar(
         backgroundColor: Color.fromARGB(255, 62, 39, 35),
+        title: Text(
+          "Aroma Coffee",
+          style: TextStyle(
+            fontSize: 26,
+            color: Colors.white,
+            fontWeight: FontWeight.bold,
+            letterSpacing: 1.5,
+          ),
+        ),
+        centerTitle: true,
         actions: [
           IconButton(
             icon: Icon(Icons.notification_add_outlined, color: Colors.white),
             onPressed: () {},
           ),
-          const SizedBox(width: 16),
           IconButton(
             icon: Icon(Icons.shopping_cart_outlined, color: Colors.white),
             onPressed: () {},
@@ -157,7 +166,7 @@ class _MenuPageState extends State<MenuPage> {
       bottomNavigationBar: BottomNavigationBar(
         backgroundColor: Color.fromARGB(255, 62, 39, 35),
         selectedItemColor: Colors.white,
-        unselectedItemColor: Colors.white,
+        unselectedItemColor: Colors.white60,
         currentIndex: _currentIndex,
         onTap: (index) {
           setState(() {

@@ -105,9 +105,12 @@ class HomePage extends StatelessWidget {
             ),
 
             const SizedBox(height: 25),
-            const Text(
-              "Рекомендуем попробовать",
-              style: TextStyle(fontSize: 24, fontWeight: FontWeight.w500),
+            Padding(
+              padding: const EdgeInsets.only(left: 13),
+              child: const Text(
+                "Рекомендуем попробовать",
+                style: TextStyle(fontSize: 24, fontWeight: FontWeight.w500),
+              ),
             ),
             const SizedBox(height: 16),
             GridView.builder(
