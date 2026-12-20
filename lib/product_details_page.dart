@@ -44,12 +44,28 @@ class ProductDetailsPage extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Center(
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(20),
-                  child: Image.asset(image, height: 280, fit: BoxFit.contain),
+                child: Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(22),
+                    border: Border.all(
+                      color: const Color.fromARGB(255, 198, 124, 78),
+                      width: 2,
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.12),
+                        blurRadius: 12,
+                        offset: const Offset(0, 6),
+                      ),
+                    ],
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(20),
+                    child: Image.asset(image, height: 280, fit: BoxFit.contain),
+                  ),
                 ),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 30),
               Text(
                 title,
                 style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
