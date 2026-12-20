@@ -136,12 +136,12 @@ class HomePage extends StatelessWidget {
                         width: double.infinity,
                         fit: BoxFit.cover,
                       ),
-                      const SizedBox(height: 9),
+                      const SizedBox(height: 8),
                       Text(
                         favorite["title"],
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
-                          fontSize: 15,
+                          fontSize: 13,
                         ),
                       ),
                       Text("${favorite["price"]} ₸"),
