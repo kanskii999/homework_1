@@ -126,6 +126,13 @@ class HomePage extends StatelessWidget {
               itemBuilder: (context, index) {
                 final favorite = favorites[index];
                 return Card(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(20),
+                    side: const BorderSide(
+                      color: Color.fromARGB(255, 198, 124, 78),
+                      width: 1.5,
+                    ),
+                  ),
                   color: const Color.fromARGB(255, 242, 234, 224),
                   clipBehavior: Clip.antiAlias,
                   child: Column(

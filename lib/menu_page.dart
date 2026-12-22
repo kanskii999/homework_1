@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:homework_1/home_page.dart';
 import 'package:homework_1/products_page.dart';
+import 'package:homework_1/profile_page.dart';
 
 class MenuPage extends StatefulWidget {
   const MenuPage({super.key});
@@ -12,11 +13,7 @@ class MenuPage extends StatefulWidget {
 class _MenuPageState extends State<MenuPage> {
   int _currentIndex = 0;
 
-  final List<Widget> _pages = [
-    HomePage(),
-    ProductsPage(),
-    Center(child: Text("Профиль", style: TextStyle(fontSize: 24))),
-  ];
+  final List<Widget> _pages = [HomePage(), ProductsPage(), ProfilePage()];
 
   @override
   Widget build(BuildContext context) {
