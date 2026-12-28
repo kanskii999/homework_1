@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:homework_1/auth_screen.dart';
 
 import 'menu_page.dart';
 
@@ -13,7 +14,7 @@ class MainApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       theme: ThemeData(fontFamily: 'Montserrat'),
-      home: const MenuPage(),
+      home: const AuthScreen(),
     );
   }
 }

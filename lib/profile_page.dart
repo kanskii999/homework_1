@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:homework_1/auth_screen.dart';
 
 import 'order_history_page.dart';
 
@@ -200,6 +201,34 @@ class ProfilePage extends StatelessWidget {
                   ),
                 );
               },
+            ),
+            const SizedBox(height: 16),
+            SizedBox(
+              height: 52,
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: Color.fromARGB(255, 62, 39, 35),
+                  side: const BorderSide(
+                    color: Color.fromARGB(255, 62, 39, 35),
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                ),
+                onPressed: () {
+                  Navigator.pushReplacement(
+                    context,
+                    MaterialPageRoute(builder: (context) => const AuthScreen()),
+                  );
+                },
+                icon: const Icon(Icons.logout),
+                label: Text(
+                  "Выйти из аккаунта",
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+              ),
             ),
             const SizedBox(height: 16),
           ],
