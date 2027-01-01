@@ -4,6 +4,7 @@ import 'package:homework_1/product_details_page.dart';
 final List<Map<String, dynamic>> products = const [
   {
     "title": "Американо",
+    "category": "Кофе",
     "price": 900,
     "buttonText": "Купить",
     "image": "assets/americano.webp",
@@ -14,6 +15,7 @@ final List<Map<String, dynamic>> products = const [
   },
   {
     "title": "Капучино",
+    "category": "Кофе",
     "price": 1100,
     "buttonText": "Купить",
     "image": "assets/capuccino.webp",
@@ -24,6 +26,7 @@ final List<Map<String, dynamic>> products = const [
   },
   {
     "title": "Раф",
+    "category": "Кофе",
     "price": 1100,
     "buttonText": "Купить",
     "image": "assets/raff.webp",
@@ -34,6 +37,7 @@ final List<Map<String, dynamic>> products = const [
   },
   {
     "title": "Эспрессо",
+    "category": "Кофе",
     "price": 800,
     "buttonText": "Купить",
     "image": "assets/esspresso.webp",
@@ -44,6 +48,7 @@ final List<Map<String, dynamic>> products = const [
   },
   {
     "title": "Айс-латте карамель",
+    "category": "Кофе",
     "price": 1300,
     "buttonText": "Купить",
     "image": "assets/iced-caramel.jpg",
@@ -54,6 +59,7 @@ final List<Map<String, dynamic>> products = const [
   },
   {
     "title": "Айс-мокко",
+    "category": "Кофе",
     "price": 1500,
     "buttonText": "Купить",
     "image": "assets/iced-mocha.jpg",
@@ -64,6 +70,7 @@ final List<Map<String, dynamic>> products = const [
   },
   {
     "title": "Чизкейк",
+    "category": "Десерты",
     "price": 1400,
     "buttonText": "Купить",
     "image": "assets/cheesecake.jpg",
@@ -74,6 +81,7 @@ final List<Map<String, dynamic>> products = const [
   },
   {
     "title": "Миндальный круассан",
+    "category": "Десерты",
     "price": 1000,
     "buttonText": "Купить",
     "image": "assets/croissant.jpg",
@@ -84,6 +92,7 @@ final List<Map<String, dynamic>> products = const [
   },
   {
     "title": "Зеленый чай",
+    "category": "Чай",
     "price": 1000,
     "buttonText": "Купить",
     "image": "assets/green_tea.webp",
@@ -94,6 +103,7 @@ final List<Map<String, dynamic>> products = const [
   },
   {
     "title": "Марокканский чай",
+    "category": "Чай",
     "price": 1400,
     "buttonText": "Купить",
     "image": "assets/maroccan_tea.webp",
@@ -104,6 +114,7 @@ final List<Map<String, dynamic>> products = const [
   },
   {
     "title": "Ташкентский чай",
+    "category": "Чай",
     "price": 1200,
     "buttonText": "Купить",
     "image": "assets/tashkent_tea.webp",
@@ -113,95 +124,175 @@ final List<Map<String, dynamic>> products = const [
     "sizes": <String>[],
   },
 ];
+const categories = ["Все", "Кофе", "Чай", "Десерты"];
 
-class ProductsPage extends StatelessWidget {
+class ProductsPage extends StatefulWidget {
   const ProductsPage({super.key});
 
   @override
+  State<ProductsPage> createState() => _ProductsPageState();
+}
+
+class _ProductsPageState extends State<ProductsPage> {
+  String? category = "Все";
+  @override
   Widget build(BuildContext context) {
-    return Container(
-      color: const Color.fromARGB(255, 249, 246, 242),
-      child: Stack(
-        children: [
-          ListView.separated(
-            padding: EdgeInsets.only(bottom: 80),
-            itemBuilder: (context, index) {
-              final item = products[index];
-              return ListTile(
-                leading: Image.asset(item["image"]),
-                title: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      item["title"],
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 18,
-                      ),
-                    ),
-                    Text(item["description"]),
-                  ],
-                ),
-                onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => ProductDetailsPage(
-                        title: item["title"],
-                        image: item["image"],
-                        fullDescription: item["fullDescription"],
-                        price: item["price"],
-                        ingredients: item["ingredients"],
-                        sizes: item["sizes"],
-                      ),
-                    ),
-                  );
-                },
-                subtitle: Text(
-                  "${item["price"]} ₸",
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-                ),
-                trailing: Container(
-                  width: 34,
-                  height: 34,
-                  decoration: BoxDecoration(
-                    color: const Color.fromARGB(255, 198, 124, 78),
-                    borderRadius: BorderRadius.circular(11),
-                  ),
-                  child: IconButton(
-                    onPressed: () {},
-                    padding: EdgeInsets.zero,
-                    icon: Icon(Icons.add),
-                    iconSize: 20,
-                    color: Colors.white,
-                  ),
-                ),
-              );
-            },
-            separatorBuilder: (context, index) {
-              return Divider(
-                height: 10,
-                thickness: 1,
-                indent: 16,
-                endIndent: 16,
+    final categoryProducts = products
+        .where((item) => category == "Все" || item["category"] == category)
+        .toList();
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          child: TextField(
+            decoration: InputDecoration(
+              isDense: true,
+              contentPadding: const EdgeInsets.symmetric(
+                vertical: 10,
+                horizontal: 12,
+              ),
+              labelText: "Найти напиток или десерт",
+              prefixIcon: Icon(
+                Icons.search,
+                size: 20,
                 color: Color.fromARGB(255, 198, 124, 78),
-              );
-            },
-            itemCount: products.length,
-          ),
-          Positioned(
-            right: 16,
-            bottom: 16,
-            child: FloatingActionButton(
-              onPressed: () {
-                print("floating action button pressed");
-              },
-              child: const Icon(Icons.shopping_cart, color: Colors.white),
-              backgroundColor: const Color.fromARGB(255, 198, 124, 78),
+              ),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(16),
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(16),
+                borderSide: const BorderSide(
+                  color: Color.fromARGB(255, 62, 39, 35),
+                  width: 1.5,
+                ),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(16),
+                borderSide: const BorderSide(
+                  color: Color.fromARGB(255, 62, 39, 35),
+                  width: 2.0,
+                ),
+              ),
             ),
           ),
-        ],
-      ),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: DropdownButton<String>(
+              value: category,
+              isDense: true,
+              iconSize: 20,
+              underline: const SizedBox(),
+              hint: Text("Категория", style: TextStyle(fontSize: 14)),
+              style: const TextStyle(
+                fontSize: 14,
+                color: Color.fromARGB(255, 62, 39, 35),
+                fontWeight: FontWeight.w500,
+              ),
+              items: categories.map((g) {
+                return DropdownMenuItem<String>(value: g, child: Text(g));
+              }).toList(),
+              onChanged: (value) {
+                setState(() {
+                  category = value;
+                });
+              },
+            ),
+          ),
+        ),
+        Expanded(
+          child: Container(
+            color: const Color.fromARGB(255, 249, 246, 242),
+            child: Stack(
+              children: [
+                ListView.separated(
+                  padding: EdgeInsets.only(bottom: 80),
+                  itemBuilder: (context, index) {
+                    final item = categoryProducts[index];
+                    return ListTile(
+                      leading: Image.asset(item["image"]),
+                      title: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            item["title"],
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 18,
+                            ),
+                          ),
+                          Text(item["description"]),
+                        ],
+                      ),
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => ProductDetailsPage(
+                              title: item["title"],
+                              image: item["image"],
+                              fullDescription: item["fullDescription"],
+                              price: item["price"],
+                              ingredients: item["ingredients"],
+                              sizes: item["sizes"],
+                            ),
+                          ),
+                        );
+                      },
+                      subtitle: Text(
+                        "${item["price"]} ₸",
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      trailing: Container(
+                        width: 34,
+                        height: 34,
+                        decoration: BoxDecoration(
+                          color: const Color.fromARGB(255, 198, 124, 78),
+                          borderRadius: BorderRadius.circular(11),
+                        ),
+                        child: IconButton(
+                          onPressed: () {},
+                          padding: EdgeInsets.zero,
+                          icon: Icon(Icons.add),
+                          iconSize: 20,
+                          color: Colors.white,
+                        ),
+                      ),
+                    );
+                  },
+                  separatorBuilder: (context, index) {
+                    return Divider(
+                      height: 10,
+                      thickness: 1,
+                      indent: 16,
+                      endIndent: 16,
+                      color: Color.fromARGB(255, 198, 124, 78),
+                    );
+                  },
+                  itemCount: categoryProducts.length,
+                ),
+                Positioned(
+                  right: 16,
+                  bottom: 16,
+                  child: FloatingActionButton(
+                    onPressed: () {
+                      print("floating action button pressed");
+                    },
+                    child: const Icon(Icons.shopping_cart, color: Colors.white),
+                    backgroundColor: const Color.fromARGB(255, 198, 124, 78),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

@@ -12,6 +12,7 @@ class _AuthScreenState extends State<AuthScreen> {
   final loginController = TextEditingController();
   final passwordController = TextEditingController();
   final formKey = GlobalKey<FormState>();
+  bool _isObcsure = true;
 
   @override
   void dispose() {
@@ -104,7 +105,7 @@ class _AuthScreenState extends State<AuthScreen> {
                 ),
                 const SizedBox(height: 16),
                 TextFormField(
-                  obscureText: true,
+                  obscureText: _isObcsure,
                   validator: (value) {
                     if (value == null || value.isEmpty) {
                       return "Введите пароль";
@@ -115,6 +116,16 @@ class _AuthScreenState extends State<AuthScreen> {
                   decoration: InputDecoration(
                     labelText: "Пароль",
                     prefixIcon: Icon(Icons.lock),
+                    suffixIcon: IconButton(
+                      onPressed: () {
+                        setState(() {
+                          _isObcsure = !_isObcsure;
+                        });
+                      },
+                      icon: Icon(
+                        _isObcsure ? Icons.visibility_off : Icons.visibility,
+                      ),
+                    ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(16),
                       borderSide: const BorderSide(
